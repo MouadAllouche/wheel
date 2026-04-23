@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fortune Spin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Nohemi:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="bg-image"></div>
+    <div class="scanlines"></div>
+
+    <div class="main-frame">
+
+        <!-- LEFT PANEL -->
+        <div class="panel panel-left">
+            <div class="corner-bracket top-left"></div>
+            <div class="corner-bracket top-right"></div>
+            <div class="corner-bracket bottom-left"></div>
+            <div class="corner-bracket bottom-right"></div>
+
+            <div class="panel-section prize-section">
+                <h3 class="section-label">P R I Z E &nbsp; P O O L :</h3>
+                <div class="prize-grid" id="prizeGrid">
+                    <!-- 5 prize slots rendered by JS -->
+                </div>
+            </div>
+
+            <div class="panel-section leaderboard-section">
+                <h3 class="section-label">L E A D E R B O A R D</h3>
+                <ul id="leaderboardList" class="leaderboard-list">
+                    <!-- Winners rendered here -->
+                </ul>
+            </div>
+        </div>
+
+        <!-- CENTER WHEEL -->
+        <div class="wheel-area">
+            <div class="wheel-outer-ring">
+                <!-- tick dots rendered by JS -->
+            </div>
+            <div class="wheel-container">
+                <div class="wheel-pointer-wrap">
+                    <div class="wheel-pointer"></div>
+                </div>
+                <canvas id="wheelCanvas" width="600" height="600"></canvas>
+            </div>
+            <button id="spinBtn" class="spin-btn">
+                <span>S P I N<br>N O W</span>
+            </button>
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div class="panel panel-right">
+            <div class="corner-bracket top-left"></div>
+            <div class="corner-bracket top-right"></div>
+            <div class="corner-bracket bottom-left"></div>
+            <div class="corner-bracket bottom-right"></div>
+
+            <div class="panel-section spins-section">
+                <div class="spins-inner">
+                    <div class="spins-label">S P I N S &nbsp; L E F T :</div>
+                    <div class="spins-count" id="spinsLeft">05 / 05</div>
+                </div>
+
+                <div class="prize-tags">
+                    <div class="prize-tag" id="tag1">FRIDAY GIFT</div>
+                    <div class="prize-tag" id="tag2">INGEHACK</div>
+                </div>
+            </div>
+
+            <div class="panel-section scan-section">
+                <div class="scan-lines-anim"></div>
+                <div class="qr-placeholder">
+                    <img src="QR.svg" alt="QR Code to Join" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CELEBRATION OVERLAY -->
+    <div id="celebrationOverlay" class="hidden">
+        <div class="celebration-inner">
+            <div class="winner-label">W I N N E R</div>
+            <h2 id="winnerNameDisplay">Name</h2>
+            <p>C O N G R A T U L A T I O N S</p>
+            <button id="closeCelebration">C O N T I N U E</button>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+<!-- 
+node server.js
+mouad@mouad-Latitude-5320:~/Desktop/wheel$ ngrok http 3000 -->
